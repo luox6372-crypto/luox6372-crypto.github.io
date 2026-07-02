@@ -1,0 +1,86 @@
+.border-glow-card {
+  --edge-proximity: 0;
+  --cursor-angle: 45deg;
+  --edge-sensitivity: 30;
+  --color-sensitivity: calc(var(--edge-sensitivity) + 20);
+  --border-radius: 0px;
+  --glow-padding: 32px;
+  --cone-spread: 25;
+  position: relative;
+  display: grid;
+  overflow: visible;
+  isolation: isolate;
+  border: 1px solid rgb(255 255 255 / 15%);
+  border-radius: var(--border-radius);
+  background: var(--card-bg);
+  transform: translate3d(0, 0, .01px);
+}
+
+.border-glow-card::before,
+.border-glow-card::after,
+.border-glow-card > .edge-light {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  transition: opacity .25s ease-out;
+}
+
+.border-glow-card:not(:hover):not(.sweep-active)::before,
+.border-glow-card:not(:hover):not(.sweep-active)::after,
+.border-glow-card:not(:hover):not(.sweep-active) > .edge-light { opacity: 0; transition: opacity .7s ease-in-out; }
+
+.border-glow-card::before {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--card-bg) 0 100%) padding-box,
+    linear-gradient(rgb(255 255 255 / 0%) 0 100%) border-box,
+    var(--gradient-1) border-box, var(--gradient-2) border-box,
+    var(--gradient-3) border-box, var(--gradient-4) border-box,
+    var(--gradient-5) border-box, var(--gradient-6) border-box,
+    var(--gradient-7) border-box, var(--gradient-base) border-box;
+  opacity: calc((var(--edge-proximity) - var(--color-sensitivity)) / (100 - var(--color-sensitivity)));
+  mask-image: conic-gradient(from var(--cursor-angle) at center, #000 calc(var(--cone-spread) * 1%), transparent calc((var(--cone-spread) + 15) * 1%), transparent calc((100 - var(--cone-spread) - 15) * 1%), #000 calc((100 - var(--cone-spread)) * 1%));
+}
+
+.border-glow-card::after {
+  background:
+    var(--gradient-1), var(--gradient-2), var(--gradient-3),
+    var(--gradient-4), var(--gradient-5), var(--gradient-6),
+    var(--gradient-7), var(--gradient-base);
+  opacity: calc(var(--fill-opacity) * (var(--edge-proximity) - var(--color-sensitivity)) / (100 - var(--color-sensitivity)));
+  mix-blend-mode: soft-light;
+  mask-image: radial-gradient(ellipse at center, transparent 32%, #000 72%);
+}
+
+.border-glow-card > .edge-light {
+  inset: calc(var(--glow-padding) * -1);
+  z-index: 2;
+  pointer-events: none;
+  opacity: calc((var(--edge-proximity) - var(--edge-sensitivity)) / (100 - var(--edge-sensitivity)));
+  mix-blend-mode: plus-lighter;
+  mask-image: conic-gradient(from var(--cursor-angle) at center, #000 2.5%, transparent 10%, transparent 90%, #000 97.5%);
+}
+
+.border-glow-card > .edge-light::before {
+  content: '';
+  position: absolute;
+  inset: var(--glow-padding);
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px var(--glow-color), inset 0 0 6px var(--glow-color-40),
+    inset 0 0 20px var(--glow-color-20), 0 0 3px var(--glow-color-50),
+    0 0 14px var(--glow-color-30), 0 0 34px var(--glow-color-10);
+}
+
+.border-glow-inner { position: relative; z-index: 1; display: flex; flex-direction: column; min-width: 0; overflow: hidden; border-radius: inherit; }
+.border-glow-card.sweep-active::before,
+.border-glow-card.sweep-active::after,
+.border-glow-card.sweep-active > .edge-light { transition: opacity .45s ease, mask-image 1.8s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .border-glow-card.sweep-active::before,
+  .border-glow-card.sweep-active::after,
+  .border-glow-card.sweep-active > .edge-light { transition: none; }
+}

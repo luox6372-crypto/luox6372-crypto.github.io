@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.vite/
+*.log
+project-layout-check.png
+project-layout-full-check.png
+
