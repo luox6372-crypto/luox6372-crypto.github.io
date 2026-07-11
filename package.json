@@ -4,17 +4,21 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0"
+    "dev": "vinext dev --hostname 0.0.0.0",
+    "build": "vinext build",
+    "postbuild": "node scripts/copy-hosting-config.mjs",
+    "preview": "vinext start --hostname 0.0.0.0"
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",
+    "@vitejs/plugin-rsc": "^0.5.27",
     "gsap": "^3.15.0",
     "lucide-react": "latest",
     "ogl": "^1.0.11",
     "react": "latest",
     "react-dom": "latest",
+    "react-server-dom-webpack": "^19.2.7",
+    "vinext": "^1.0.0-beta.1",
     "vite": "latest"
   }
 }
