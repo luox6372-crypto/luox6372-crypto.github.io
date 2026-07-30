@@ -658,7 +658,7 @@ function App() {
             fillOpacity={0.14}
           >
             <div className="portrait">
-              <img className="portrait-photo" src={assetPath('luoxin-portrait.webp')} alt="罗鑫个人形象照" />
+              <img className="portrait-photo" src={assetPath('luoxin-portrait-v2.webp')} alt="罗鑫个人形象照" />
               <div className="portrait-grid" />
               <div className="portrait-orbit orbit-one" />
               <div className="portrait-orbit orbit-two" />
