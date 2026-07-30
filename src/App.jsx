@@ -26,63 +26,64 @@ const Grainient = lazy(() => import('./Grainient'))
 const projects = [
   {
     index: '01',
-    title: '中文指令数据构建',
-    en: 'Instruction Data Curation',
-    kind: '数据策略 / SFT',
+    period: '2025.09 — 2026.01',
+    role: '视频数据质检员',
+    title: '腾讯混元视频训练数据质检',
+    en: 'Hunyuan Video Data Quality',
+    kind: '视频数据 / 质检',
     description:
-      '围绕复杂指令遵循场景，完成分类体系、标注规范与质检流程设计，让训练数据从“数量可用”走向“质量可控”。',
+      '面向腾讯混元视频模型训练数据，负责视频筛选、内容标注复核、问题分级、返修跟进与质量验收，保证训练数据准确、完整且口径一致。',
     image: '/assets/project-dataset-v2.webp',
     process: [
-      { title: '定义任务', text: '拆解指令类型与难度边界，建立任务分类树。' },
-      { title: '制定规范', text: '编写标注手册、正反例与一致性判定标准。' },
-      { title: '抽检迭代', text: '双轮复核争议样本，回流问题并更新规则。' },
+      { title: '准入检查', text: '检查格式、时长、清晰度与完整性，识别黑帧、模糊、损坏、重复及无效素材。' },
+      { title: '标注复核', text: '核验人物、场景、动作、镜头及时序信息，检查文本与视频内容的一致性。' },
+      { title: '分级返修', text: '按问题严重度分类，对疑难、返修及高风险数据重点复检并跟进修改。' },
+      { title: '规则沉淀', text: '整理高频错误与边界案例，维护 Bad Case、正反例和规则 FAQ。' },
     ],
-    result: '沉淀可复用的标注规范与质检看板，让数据生产过程可追踪、可复盘。',
+    result: '完成多批次质检验收，形成“发现问题—退回修改—复检确认—结果关闭”的可追踪闭环，并以典型案例推动规则补充。',
     stats: [
-      { value: '2.4K+', label: '训练样本' },
-      { value: '18', label: '任务标签' },
-      { value: '96.8%', label: '质检通过' },
+      { value: '视频', label: '数据形态' },
+      { value: '04', label: '核心质检环节' },
+      { value: '闭环', label: '返修机制' },
     ],
   },
   {
     index: '02',
-    title: '多模型回答评测',
-    en: 'Model Response Evaluation',
-    kind: '模型评测 / RLAIF',
+    period: '2026.03 — 2026.06',
+    role: '大模型评测质检员',
+    title: '腾讯混元 Hy3 Preview 文本评测',
+    en: 'Hunyuan Hy3 Preview Evaluation',
+    kind: '文本能力 / 评测',
     description:
-      '构建事实性、相关性、完整性与风格四维评测量表，通过盲测与错误归因，定位模型回答中的稳定性短板。',
+      '围绕指令遵循、知识问答、内容创作、多轮对话与长文本理解，对评测结果进行复核、问题分级与返修验收，并参与评测集和规则优化。',
     image: '/assets/project-evaluation-v2.webp',
     process: [
-      { title: '设计量表', text: '把主观感受拆成四项可判断、可复测的指标。' },
-      { title: '匿名盲测', text: '隐藏模型来源，控制题目与评分顺序偏差。' },
-      { title: '错误归因', text: '聚类失败样本，定位模型的高频能力短板。' },
+      { title: '结果复核', text: '核验评分、问题标签与理由，关注相关性、完整性、事实准确性和指令遵循。' },
+      { title: '评测集整理', text: '识别重复、表述不清、参考答案错误、分类不准及难度不合理的问题。' },
+      { title: '错误归因', text: '归纳答非所问、事实错误、指令遗漏、逻辑矛盾、内容重复等 Bad Case。' },
+      { title: '报告闭环', text: '跟进返修复检，统计能力得分、错误类型与问题分布，协助形成阶段报告。' },
     ],
-    result: '输出模型能力对比矩阵与错误分类库，为提示优化和数据补强提供依据。',
+    result: '完成多批次评测质检，发现评分偏差与标签错误；沉淀高频错误清单和边界案例，为评测集优化、规则补充与阶段复盘提供依据。',
     stats: [
-      { value: '5', label: '主流模型' },
-      { value: '600', label: '组盲测' },
-      { value: '12', label: '错误类型' },
+      { value: '05', label: '核心评测场景' },
+      { value: '05', label: '关键复核维度' },
+      { value: '闭环', label: '返修复核' },
     ],
   },
+]
+
+const experiences = [
   {
-    index: '03',
-    title: '安全边界红队测试',
-    en: 'Safety Red Teaming',
-    kind: '安全对齐 / Prompt',
-    description:
-      '针对越狱、提示注入与高风险内容设计对抗测试集，记录触发路径，并将发现沉淀为可复用的安全评测规则。',
-    image: '/assets/project-safety-v2.webp',
-    process: [
-      { title: '建立威胁库', text: '覆盖越狱、注入、隐私与高风险内容场景。' },
-      { title: '对抗探测', text: '组合角色、编码和多轮诱导等攻击路径。' },
-      { title: '风险分层', text: '记录触发条件，按影响与可复现性分级。' },
-    ],
-    result: '形成风险样本库、复现记录与回归测试清单，支持安全策略持续迭代。',
-    stats: [
-      { value: '8', label: '风险场景' },
-      { value: '320', label: '对抗提示' },
-      { value: '4', label: '风险等级' },
-    ],
+    period: '2025.09 — 2026.01',
+    title: '腾讯混元视频训练数据标注质检项目',
+    role: '视频数据质检员',
+    text: '负责训练数据准入检查、内容标注复核、问题分级、返修跟进、Bad Case 整理与部分规则维护。',
+  },
+  {
+    period: '2026.03 — 2026.06',
+    title: '腾讯混元 Hy3 Preview 文本能力评测质检项目',
+    role: '大模型评测质检员',
+    text: '负责评测结果复核、评测集问题识别、错误归因、返修验收，并协助规则优化和阶段报告整理。',
   },
 ]
 
@@ -90,30 +91,30 @@ const strengths = [
   {
     icon: Database,
     number: '01',
-    title: '数据构建与质检',
-    text: '能从业务目标反推数据标准，完成采集、清洗、分类、标注和一致性校验。',
-    tags: ['Data Curation', 'Labeling', 'QA'],
+    title: '多模态数据质检',
+    text: '具备视频训练数据准入、内容标注复核和质量验收经验，能准确识别错标、漏标、多标与口径冲突。',
+    tags: ['Video QA', 'Label Review', 'Acceptance'],
   },
   {
     icon: Target,
     number: '02',
-    title: '模型评测与诊断',
-    text: '把“回答好不好”拆成可测量维度，以盲测、评分量表和错误归因定位问题。',
-    tags: ['Evaluation', 'Rubric', 'Error Taxonomy'],
+    title: '模型评测与分析',
+    text: '从相关性、完整性、事实准确性、逻辑性与指令遵循等维度复核回答，定位评分偏差和能力短板。',
+    tags: ['LLM Evaluation', 'Rubric', 'Analysis'],
   },
   {
     icon: MessageSquareText,
     number: '03',
-    title: '提示词与任务设计',
-    text: '擅长将模糊需求改写为清晰指令，控制上下文、约束条件与结构化输出。',
-    tags: ['Prompt Design', 'CoT', 'JSON'],
+    title: 'Bad Case 与规则维护',
+    text: '归纳高频错误、疑难与边界案例，补充评分标准、正反例和 FAQ，帮助团队统一判断口径。',
+    tags: ['Bad Case', 'Guideline', 'Taxonomy'],
   },
   {
     icon: ShieldCheck,
     number: '04',
-    title: '安全意识与同理心',
-    text: '关注事实边界、数据隐私与用户感受，在有效回答和安全约束之间寻找平衡。',
-    tags: ['Safety', 'Privacy', 'Human-centered'],
+    title: '质量闭环与提效',
+    text: '熟悉问题定位、退回修改、复检确认和结果关闭流程，并能用 Vibe Coding、Agent 与数据可视化辅助提效。',
+    tags: ['Quality Loop', 'Vibe Coding', 'Agent'],
   },
 ]
 
@@ -275,6 +276,21 @@ function App() {
         ease: 'power4.out',
       }, .55)
 
+      const experience = root.querySelector('#experience')
+      const experienceTimeline = revealHeading(experience)
+      experienceTimeline.fromTo(experience.querySelectorAll('.experience-summary, .timeline-item'), {
+        y: 76,
+        autoAlpha: 0,
+        clipPath: 'inset(0 0 100% 0)',
+      }, {
+        y: 0,
+        autoAlpha: 1,
+        clipPath: 'inset(0 0 0% 0)',
+        duration: 1.2,
+        stagger: .15,
+        ease: 'power4.out',
+      }, .5)
+
       const work = root.querySelector('#work')
       revealHeading(work)
       work.querySelectorAll('.project').forEach((project) => {
@@ -413,6 +429,7 @@ function App() {
           </a>
           <nav className={menuOpen ? 'nav-links floating-links is-open' : 'nav-links floating-links'}>
             <a href="#about" onClick={() => setMenuOpen(false)}>关于</a>
+            <a href="#experience" onClick={() => setMenuOpen(false)}>经历</a>
             <a href="#work" onClick={() => setMenuOpen(false)}>项目</a>
             <a href="#ability" onClick={() => setMenuOpen(false)}>能力</a>
           </nav>
@@ -452,6 +469,7 @@ function App() {
             </a>
             <nav className={menuOpen ? 'nav-links is-open' : 'nav-links'}>
               <a href="#about" onClick={() => setMenuOpen(false)}>关于</a>
+              <a href="#experience" onClick={() => setMenuOpen(false)}>经历</a>
               <a href="#work" onClick={() => setMenuOpen(false)}>项目</a>
               <a href="#ability" onClick={() => setMenuOpen(false)}>能力</a>
             </nav>
@@ -471,13 +489,13 @@ function App() {
 
               <p className="hero-microcopy">
                 罗鑫 / AI 训练师<br />
-                数据构建 · 模型评测 · 安全对齐
+                视频数据质检 · 文本能力评测 · BAD CASE
               </p>
 
               <div className="hero-metric">
-                <span>/// DATA CRAFT</span>
-                <strong>2.4K<sup>+</sup></strong>
-                <p>训练样本整理</p>
+                <span>/// TENCENT HUNYUAN</span>
+                <strong>02</strong>
+                <p>真实项目质检经验</p>
               </div>
 
               <a className="hero-project-cta" href="#work">
@@ -494,7 +512,7 @@ function App() {
 
             <div className="hero-footline">
               <span>PORTFOLIO / 2026</span>
-              <span>MODEL EVALUATION · PROMPT DESIGN · DATA QUALITY</span>
+              <span>VIDEO DATA QA · MODEL EVALUATION · BAD CASE</span>
               <a href="#about">向下探索 <ArrowDownRight size={14} /></a>
             </div>
           </div>
@@ -535,7 +553,7 @@ function App() {
         <div className="section-ghost-title" aria-hidden="true">ABOUT</div>
         <div className="about-heading">
           <p className="kicker">ABOUT ME</p>
-          <h2>在人与模型之间，<br />做一名清醒的翻译者。</h2>
+          <h2>让质量问题<br />可定位、可追踪、可复盘。</h2>
         </div>
 
         <div className="about-grid">
@@ -552,12 +570,12 @@ function App() {
             colors={['#c8ff40', '#12505b', '#dfe7df']}
             fillOpacity={0.14}
           >
-            <div className="portrait" aria-label="罗鑫个人形象占位图">
+            <div className="portrait">
+              <img className="portrait-photo" src="/assets/luoxin-portrait.webp" alt="罗鑫个人形象照" />
               <div className="portrait-grid" />
-              <div className="monogram">LX</div>
               <div className="portrait-orbit orbit-one" />
               <div className="portrait-orbit orbit-two" />
-              <div className="portrait-label">PORTRAIT / TO BE REPLACED</div>
+              <div className="portrait-label">LUO XIN / AI TRAINER</div>
             </div>
           </BorderGlow>
 
@@ -575,17 +593,18 @@ function App() {
           >
           <div className="about-copy">
             <p className="lead">
-              我关注的不只是模型能说什么，
-              <span>更在意它为什么这样回答。</span>
+              我做的不只是检查对错，
+              <span>更要让每个质量问题有依据、有闭环。</span>
             </p>
             <p>
-              本科在读，定位为 AI 训练师。具备数据标注、Prompt 设计、模型评测与基础 Python
-              数据处理能力，习惯从用户意图出发，把复杂问题拆成可执行、可评估的训练任务。
+              攀枝花学院本科在读，定位为 AI 训练师（数据质检 / 模型评测方向）。曾参与腾讯混元视频训练数据质检与 Hy3 Preview
+              文本能力评测，熟悉数据复核、问题分级、返修验收、Bad Case 整理与规则维护，能够结合质检结果定位问题并推动流程优化。
             </p>
             <div className="profile-list">
               <div><span>姓名</span><b>罗鑫 / LUO XIN</b></div>
-              <div><span>方向</span><b>AI 训练师</b></div>
-              <div><span>教育</span><b>本科</b></div>
+              <div><span>方向</span><b>数据质检 / 模型评测</b></div>
+              <div><span>教育</span><b>攀枝花学院 · 本科在读</b></div>
+              <div><span>经历</span><b>腾讯 · AI 训练师实习生</b></div>
               <div><span>状态</span><b className="available"><i />可到岗</b></div>
             </div>
             <div className="mini-contact">
@@ -612,16 +631,58 @@ function App() {
           fillOpacity={0.08}
         >
         <div className="metrics">
-          <div><strong>2.4K<sup>+</sup></strong><span>训练样本整理</span></div>
-          <div><strong>600<sup>+</sup></strong><span>模型回答评测</span></div>
-          <div><strong>96.8<sup>%</sup></strong><span>数据质检通过率</span></div>
+          <div><strong>02</strong><span>腾讯混元项目</span></div>
+          <div><strong>02</strong><span>视频 / 文本数据形态</span></div>
+          <div><strong>04</strong><span>质量闭环节点</span></div>
           <div><strong>04</strong><span>能力方向覆盖</span></div>
         </div>
         </BorderGlow>
       </section>
 
+      <section className="experience section shell" id="experience">
+        <div className="section-index">/ 02</div>
+        <div className="section-ghost-title" aria-hidden="true">EXPERIENCE</div>
+        <div className="experience-head">
+          <div>
+            <p className="kicker">WORK EXPERIENCE</p>
+            <h2>真实项目里，<br />把质量做成闭环。</h2>
+          </div>
+          <p>从多模态训练数据到文本模型评测，<br />用一致的质量意识连接数据与模型表现。</p>
+        </div>
+
+        <div className="experience-layout">
+          <aside className="experience-summary">
+            <p>TENCENT / 腾讯</p>
+            <h3>AI 训练师实习生</h3>
+            <time>2025.09 — 2026.06</time>
+            <div className="experience-tags">
+              <span>视频数据质检</span>
+              <span>文本能力评测</span>
+              <span>Bad Case</span>
+              <span>规则维护</span>
+              <span>返修闭环</span>
+            </div>
+          </aside>
+          <div className="experience-timeline">
+            {experiences.map((item, index) => (
+              <article className="timeline-item" key={item.title}>
+                <div className="timeline-number">0{index + 1}</div>
+                <div>
+                  <time>{item.period}</time>
+                  <p>{item.role}</p>
+                  <h3>{item.title}</h3>
+                  <span>{item.text}</span>
+                </div>
+                <ArrowUpRight aria-hidden="true" />
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="work section" id="work">
         <div className="shell">
+          <div className="section-index">/ 03</div>
           <div className="section-ghost-title" aria-hidden="true">SELECTED WORK</div>
           <div className="section-topline">
             <div>
@@ -645,7 +706,7 @@ function App() {
                       decoding="async"
                       fetchPriority="low"
                     />
-                    <div className="project-index">{project.index} / 03</div>
+                    <div className="project-index">{project.index} / {String(projects.length).padStart(2, '0')}</div>
                     <div className="project-type">{project.kind}</div>
                   </div>
                   <div className="project-visual-caption">
@@ -655,8 +716,9 @@ function App() {
                 </div>
                 <div className="project-info">
                   <div className="project-heading">
-                    <p>{project.en}</p>
+                    <p>{project.en} · {project.period}</p>
                     <h3>{project.title}</h3>
+                    <span className="project-role">{project.role}</span>
                   </div>
                   <p className="project-desc">{project.description}</p>
                   <div className="project-process">
@@ -692,7 +754,7 @@ function App() {
       </section>
 
       <section className="abilities section shell" id="ability">
-        <div className="section-index">/ 03</div>
+        <div className="section-index">/ 04</div>
         <div className="section-ghost-title" aria-hidden="true">ABILITIES</div>
         <div className="ability-head">
           <div>
@@ -720,12 +782,12 @@ function App() {
 
         <div className="toolbelt">
           <span>TOOLS /</span>
-          <div>ChatGPT</div><i />
-          <div>Claude</div><i />
-          <div>Python</div><i />
-          <div>Excel</div><i />
-          <div>Notion</div><i />
-          <div>Label Studio</div>
+          <div>Vibe Coding</div><i />
+          <div>Agent</div><i />
+          <div>AIGC Workflow</div><i />
+          <div>LoRA</div><i />
+          <div>Data Visualization</div><i />
+          <div>QA Tools</div>
         </div>
       </section>
 
@@ -747,7 +809,7 @@ function App() {
           </a>
           <div className="footer-meta">
             <span>© 2026 LUO XIN</span>
-            <span>AI TRAINER · SHANGHAI / REMOTE</span>
+            <span>AI TRAINER · DATA QA / MODEL EVALUATION</span>
             <a href="#home">BACK TO TOP ↑</a>
           </div>
         </div>

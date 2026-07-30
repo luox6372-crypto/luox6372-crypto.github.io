@@ -1,4 +1,5 @@
 const port = process.argv[2] || '9333'
+const baseUrl = process.argv[3] || 'http://127.0.0.1:5173/'
 const pages = await fetch(`http://127.0.0.1:${port}/json/list`).then((response) => response.json())
 const page = pages.find((item) => item.type === 'page')
 
@@ -112,7 +113,7 @@ const auditExpression = `(() => {
 
 for (const viewport of viewports) {
   await send('Emulation.setDeviceMetricsOverride', { ...viewport, deviceScaleFactor: 1, mobile: viewport.width < 600 })
-  await send('Page.navigate', { url: 'http://127.0.0.1:5173/?layout-audit=1#audit' })
+  await send('Page.navigate', { url: `${baseUrl}?layout-audit=1#audit` })
   await wait(1600)
   const result = await send('Runtime.evaluate', { expression: auditExpression, returnByValue: true })
   console.log(JSON.stringify(result.result.value))
