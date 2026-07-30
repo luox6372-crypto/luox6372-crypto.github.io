@@ -22,6 +22,7 @@ import BorderGlow from './BorderGlow'
 gsap.registerPlugin(ScrollTrigger)
 
 const Grainient = lazy(() => import('./Grainient'))
+const assetPath = (fileName) => `${import.meta.env.BASE_URL}assets/${fileName}`
 
 const projects = [
   {
@@ -33,7 +34,7 @@ const projects = [
     kind: '视频数据 / 质检',
     description:
       '面向腾讯混元视频模型训练数据，负责视频筛选、内容标注复核、问题分级、返修跟进与质量验收，保证训练数据准确、完整且口径一致。',
-    image: '/assets/project-dataset-v2.webp',
+    image: assetPath('project-dataset-v2.webp'),
     process: [
       { title: '准入检查', text: '检查格式、时长、清晰度与完整性，识别黑帧、模糊、损坏、重复及无效素材。' },
       { title: '标注复核', text: '核验人物、场景、动作、镜头及时序信息，检查文本与视频内容的一致性。' },
@@ -56,7 +57,7 @@ const projects = [
     kind: '文本能力 / 评测',
     description:
       '围绕指令遵循、知识问答、内容创作、多轮对话与长文本理解，对评测结果进行复核、问题分级与返修验收，并参与评测集和规则优化。',
-    image: '/assets/project-evaluation-v2.webp',
+    image: assetPath('project-evaluation-v2.webp'),
     process: [
       { title: '结果复核', text: '核验评分、问题标签与理由，关注相关性、完整性、事实准确性和指令遵循。' },
       { title: '评测集整理', text: '识别重复、表述不清、参考答案错误、分类不准及难度不合理的问题。' },
@@ -455,9 +456,9 @@ function App() {
             preload="auto"
             disablePictureInPicture
             aria-hidden="true"
-            poster="/assets/hero-poster.jpg"
+            poster={assetPath('hero-poster.jpg')}
           >
-            <source media="(min-width: 721px)" src="/assets/hero-loop.mp4?v=2" type="video/mp4" />
+            <source media="(min-width: 721px)" src={`${assetPath('hero-loop.mp4')}?v=2`} type="video/mp4" />
           </video>
           <div className="hero-noise" />
           <div className="hero-shade" />
@@ -571,7 +572,7 @@ function App() {
             fillOpacity={0.14}
           >
             <div className="portrait">
-              <img className="portrait-photo" src="/assets/luoxin-portrait.webp" alt="罗鑫个人形象照" />
+              <img className="portrait-photo" src={assetPath('luoxin-portrait.webp')} alt="罗鑫个人形象照" />
               <div className="portrait-grid" />
               <div className="portrait-orbit orbit-one" />
               <div className="portrait-orbit orbit-two" />
