@@ -42,8 +42,22 @@ img { display: block; width: 100%; }
 .opening-mark { position: absolute; z-index: 2; left: clamp(28px, 5vw, 96px); right: clamp(28px, 5vw, 96px); top: 50%; display: flex; justify-content: space-between; overflow: hidden; color: #dfe5df; font: 500 11px/1 var(--mono); letter-spacing: .16em; transform: translateY(-28px); }
 .opening-mark span { display: block; }
 .opening-progress { position: absolute; z-index: 3; top: 50%; left: clamp(28px, 5vw, 96px); right: clamp(28px, 5vw, 96px); height: 2px; background: var(--acid); transform-origin: left center; }
-.grainient-backdrop { position: fixed; z-index: -1; inset: 0; width: 100vw; opacity: .52; pointer-events: none; animation: grainient-enter .8s ease-out both; }
+.grainient-backdrop { position: fixed; z-index: -1; inset: -12%; width: 124vw; height: 124vh; opacity: .52; pointer-events: none; animation: grainient-enter .8s ease-out both; }
+.grainient-fallback {
+  background:
+    radial-gradient(ellipse at 8% 18%, rgba(57,90,8,.55), transparent 38%),
+    radial-gradient(ellipse at 86% 36%, rgba(18,80,91,.42), transparent 36%),
+    radial-gradient(ellipse at 50% 92%, rgba(75,103,18,.25), transparent 40%),
+    #050707;
+  filter: saturate(.72) contrast(1.16);
+  animation: grainient-enter .8s ease-out both, grainient-drift 18s ease-in-out infinite alternate;
+  transform-origin: center;
+}
 @keyframes grainient-enter { from { opacity: 0; } to { opacity: .52; } }
+@keyframes grainient-drift {
+  0% { transform: translate3d(-1.5%, -1%, 0) scale(1.02) rotate(-1deg); }
+  100% { transform: translate3d(1.5%, 1%, 0) scale(1.07) rotate(1deg); }
+}
 
 .floating-nav { position: fixed; z-index: 40; top: 14px; left: 0; right: 0; opacity: 0; pointer-events: none; transform: translateY(-120%); transition: opacity .35s ease, transform .45s cubic-bezier(.2,.8,.2,1); }
 .floating-nav.is-visible { opacity: 1; pointer-events: auto; transform: translateY(0); }

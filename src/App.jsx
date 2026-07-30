@@ -1,6 +1,6 @@
 'use client'
 
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
@@ -21,7 +21,6 @@ import BorderGlow from './BorderGlow'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const Grainient = lazy(() => import('./Grainient'))
 const assetPath = (fileName) => `${import.meta.env.BASE_URL}assets/${fileName}`
 
 const projects = [
@@ -522,31 +521,7 @@ function App() {
       </section>
 
       {navPinned && (
-        <Suspense fallback={null}>
-          <div className="grainient-backdrop" aria-hidden="true">
-            <Grainient
-              color1="#395a08"
-              color2="#000000"
-              color3="#12505b"
-              timeSpeed={0.16}
-              warpStrength={0.7}
-              warpFrequency={4.4}
-              warpSpeed={1.1}
-              warpAmplitude={68}
-              blendAngle={-12}
-              blendSoftness={0.12}
-              rotationAmount={320}
-              noiseScale={1.7}
-              grainAmount={0.07}
-              grainScale={2.2}
-              contrast={1.25}
-              gamma={0.9}
-              saturation={0.68}
-              centerX={0.05}
-              zoom={0.96}
-            />
-          </div>
-        </Suspense>
+        <div className="grainient-backdrop grainient-fallback" aria-hidden="true" />
       )}
 
       <section className="about section shell" id="about">
