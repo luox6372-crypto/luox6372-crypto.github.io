@@ -3,6 +3,10 @@ dist/
 .next/
 next-env.d.ts
 .vite/
+.vinext/
+gh-dist/
+miaoda-dist/
+tmp/
 *.log
 project-layout-check.png
 project-layout-full-check.png

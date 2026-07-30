@@ -31,6 +31,7 @@ const projects = [
     title: '腾讯混元视频训练数据质检',
     en: 'Hunyuan Video Data Quality',
     kind: '视频数据 / 质检',
+    visualType: 'video',
     description:
       '面向腾讯混元视频模型训练数据，负责视频筛选、内容标注复核、问题分级、返修跟进与质量验收，保证训练数据准确、完整且口径一致。',
     image: assetPath('project-dataset-v2.webp'),
@@ -42,9 +43,9 @@ const projects = [
     ],
     result: '完成多批次质检验收，形成“发现问题—退回修改—复检确认—结果关闭”的可追踪闭环，并以典型案例推动规则补充。',
     stats: [
-      { value: '视频', label: '数据形态' },
-      { value: '04', label: '核心质检环节' },
-      { value: '闭环', label: '返修机制' },
+      { value: '准入', label: '格式 / 清晰度' },
+      { value: '复核', label: '标注一致性' },
+      { value: '闭环', label: '返修追踪' },
     ],
   },
   {
@@ -54,6 +55,7 @@ const projects = [
     title: '腾讯混元 Hy3 Preview 文本评测',
     en: 'Hunyuan Hy3 Preview Evaluation',
     kind: '文本能力 / 评测',
+    visualType: 'evaluation',
     description:
       '围绕指令遵循、知识问答、内容创作、多轮对话与长文本理解，对评测结果进行复核、问题分级与返修验收，并参与评测集和规则优化。',
     image: assetPath('project-evaluation-v2.webp'),
@@ -65,9 +67,9 @@ const projects = [
     ],
     result: '完成多批次评测质检，发现评分偏差与标签错误；沉淀高频错误清单和边界案例，为评测集优化、规则补充与阶段复盘提供依据。',
     stats: [
-      { value: '05', label: '核心评测场景' },
-      { value: '05', label: '关键复核维度' },
-      { value: '闭环', label: '返修复核' },
+      { value: '复核', label: '评分 / 标签' },
+      { value: '归因', label: '错误类型' },
+      { value: '沉淀', label: '规则 / 报告' },
     ],
   },
 ]
@@ -113,10 +115,82 @@ const strengths = [
     icon: ShieldCheck,
     number: '04',
     title: '质量闭环与提效',
-    text: '熟悉问题定位、退回修改、复检确认和结果关闭流程，并能用 Vibe Coding、Agent 与数据可视化辅助提效。',
-    tags: ['Quality Loop', 'Vibe Coding', 'Agent'],
+    text: '熟悉问题定位、退回修改、复检确认和结果关闭流程，并能通过基础 Python、Vibe Coding 与数据可视化辅助整理和复盘。',
+    tags: ['Quality Loop', 'Python', 'Vibe Coding'],
   },
 ]
+
+function ProjectEvidence({ type }) {
+  if (type === 'video') {
+    return (
+      <div className="evidence-board evidence-board--video" aria-label="视频训练数据质检脱敏流程示意">
+        <div className="evidence-head">
+          <span>VIDEO QA / DE-IDENTIFIED WORKFLOW</span>
+          <b>质检工作台 · 流程重构</b>
+        </div>
+        <div className="frame-strip">
+          {[
+            ['01', 'FORMAT', '格式 / 时长'],
+            ['02', 'CLARITY', '清晰度 / 完整性'],
+            ['03', 'LABEL', '人物 / 动作 / 镜头'],
+            ['04', 'SEQUENCE', '时序 / 文本一致性'],
+          ].map(([number, label, text]) => (
+            <div className="evidence-frame" key={number}>
+              <span>{number}</span>
+              <i />
+              <b>{label}</b>
+              <small>{text}</small>
+              <em><Check size={12} /> REVIEWED</em>
+            </div>
+          ))}
+        </div>
+        <div className="evidence-flow">
+          <span>发现问题</span><i />
+          <span>退回修改</span><i />
+          <span>复检确认</span><i />
+          <span>结果关闭</span>
+        </div>
+        <div className="evidence-note">
+          <span>ISSUE TAXONOMY</span>
+          <div><b>错标</b><b>漏标</b><b>多标</b><b>口径冲突</b></div>
+          <p>依据真实工作流程脱敏重构，不展示内部数据。</p>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="evidence-board evidence-board--evaluation" aria-label="大模型文本评测脱敏流程示意">
+      <div className="evidence-head">
+        <span>LLM EVALUATION / DE-IDENTIFIED WORKFLOW</span>
+        <b>回答评测 · 复核矩阵</b>
+      </div>
+      <div className="evaluation-grid">
+        <div className="response-sample">
+          <span>MODEL RESPONSE / SAMPLE</span>
+          <i />
+          <i />
+          <i className="short" />
+          <div><b>问题定位</b><em>指令遗漏</em></div>
+        </div>
+        <div className="rubric-list">
+          {['相关性', '完整性', '事实准确性', '逻辑性', '指令遵循'].map((label, index) => (
+            <div key={label}>
+              <span>0{index + 1}</span>
+              <b>{label}</b>
+              <em>{index === 2 || index === 4 ? '重点复核' : '一致'}</em>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="evidence-note">
+        <span>BAD CASE</span>
+        <div><b>答非所问</b><b>事实错误</b><b>逻辑矛盾</b><b>上下文不一致</b></div>
+        <p>依据真实工作流程脱敏重构，不展示内部数据。</p>
+      </div>
+    </div>
+  )
+}
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -127,6 +201,9 @@ function App() {
   const rootRef = useRef(null)
 
   useEffect(() => {
+    const finePointer = window.matchMedia('(pointer: fine)').matches
+    if (!finePointer) return undefined
+
     let frame = 0
     let pointerX = 0
     let pointerY = 0
@@ -160,32 +237,49 @@ function App() {
 
     const refreshScrollTriggers = () => ScrollTrigger.refresh()
     let refreshTimer = 0
+    let openingFailsafe = 0
     const context = gsap.context(() => {
       const opening = root.querySelector('.opening-sequence')
-      const shouldPlayOpening = window.scrollY < 80 && ['', '#home'].includes(window.location.hash)
+      let openingPlayed = false
+      try {
+        openingPlayed = window.sessionStorage.getItem('luoxin-opening-played') === '1'
+      } catch {
+        openingPlayed = false
+      }
+      const shouldPlayOpening = !openingPlayed && window.scrollY < 80 && ['', '#home'].includes(window.location.hash)
 
       if (shouldPlayOpening) {
         document.body.classList.add('opening-lock')
+        openingFailsafe = window.setTimeout(() => {
+          document.body.classList.remove('opening-lock')
+          gsap.set(opening, { display: 'none' })
+        }, 2600)
         const intro = gsap.timeline({
           defaults: { ease: 'expo.out' },
           onComplete: () => {
+            window.clearTimeout(openingFailsafe)
             document.body.classList.remove('opening-lock')
             gsap.set(opening, { display: 'none' })
+            try {
+              window.sessionStorage.setItem('luoxin-opening-played', '1')
+            } catch {
+              // Storage can be unavailable in strict privacy modes.
+            }
             ScrollTrigger.refresh()
           },
         })
 
         intro
-          .fromTo('.opening-mark span', { yPercent: 120 }, { yPercent: 0, duration: .8, stagger: .08 }, 0)
-          .fromTo('.opening-progress', { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: 'power3.inOut' }, .08)
-          .to('.opening-panel--top', { yPercent: -101, duration: 1.35, ease: 'power4.inOut' }, .72)
-          .to('.opening-panel--bottom', { yPercent: 101, duration: 1.35, ease: 'power4.inOut' }, .72)
-          .fromTo('.hero .nav', { y: -34, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.15 }, .98)
+          .fromTo('.opening-mark span', { yPercent: 120 }, { yPercent: 0, duration: .5, stagger: .06 }, 0)
+          .fromTo('.opening-progress', { scaleX: 0 }, { scaleX: 1, duration: .72, ease: 'power3.inOut' }, .04)
+          .to('.opening-panel--top', { yPercent: -101, duration: .92, ease: 'power4.inOut' }, .46)
+          .to('.opening-panel--bottom', { yPercent: 101, duration: .92, ease: 'power4.inOut' }, .46)
+          .fromTo('.hero .nav', { y: -24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .68 }, .69)
           .fromTo('.hero h1', {
-            yPercent: 78,
-            scaleX: .68,
+            yPercent: 66,
+            scaleX: .76,
             autoAlpha: 0,
-            letterSpacing: '-.16em',
+            letterSpacing: '-.14em',
             clipPath: 'inset(100% 0 0 0)',
           }, {
             yPercent: 0,
@@ -193,26 +287,26 @@ function App() {
             autoAlpha: 1,
             letterSpacing: '-.095em',
             clipPath: 'inset(0% 0 0 0)',
-            duration: 1.75,
+            duration: 1.04,
             ease: 'expo.out',
-          }, 1.02)
-          .fromTo('.hero-microcopy', { y: 34, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1 }, 1.5)
-          .fromTo(['.hero-metric', '.hero-project-cta', '.hero-manifesto'], {
-            y: 58,
+          }, .7)
+          .fromTo('.hero-microcopy', { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .62 }, .96)
+          .fromTo(['.hero-proof', '.hero-actions'], {
+            y: 34,
             autoAlpha: 0,
           }, {
             y: 0,
             autoAlpha: 1,
-            duration: 1.15,
-            stagger: .14,
-          }, 1.62)
+            duration: .7,
+            stagger: .1,
+          }, 1.04)
           .fromTo('.hero-footline', { scaleX: .72, autoAlpha: 0 }, {
             scaleX: 1,
             autoAlpha: 1,
-            duration: 1.15,
+            duration: .72,
             transformOrigin: 'left center',
-          }, 1.72)
-          .to(opening, { autoAlpha: 0, duration: .35 }, 2.15)
+          }, 1.12)
+          .to(opening, { autoAlpha: 0, duration: .2 }, 1.48)
       } else {
         gsap.set(opening, { display: 'none' })
       }
@@ -240,11 +334,11 @@ function App() {
             scaleX: 1,
             autoAlpha: 1,
             clipPath: 'inset(0 0% 0 0)',
-            duration: 1.5,
+            duration: 1,
             ease: 'power4.out',
           })
         }
-        if (kicker) timeline.fromTo(kicker, { x: -44, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: .9 }, ghost ? .18 : 0)
+        if (kicker) timeline.fromTo(kicker, { x: -30, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: .58 }, ghost ? .12 : 0)
         if (heading) {
           timeline.fromTo(heading, {
             yPercent: 52,
@@ -254,42 +348,34 @@ function App() {
             yPercent: 0,
             autoAlpha: 1,
             clipPath: 'inset(0 0 0% 0)',
-            duration: 1.45,
+            duration: .92,
             ease: 'expo.out',
-          }, ghost ? .26 : .12)
+          }, ghost ? .18 : .08)
         }
         return timeline
       }
 
       const about = root.querySelector('#about')
       const aboutTimeline = revealHeading(about)
-      aboutTimeline.fromTo(about.querySelectorAll('.about-grid > .border-glow-card, .metrics-glow'), {
-        y: 92,
-        autoAlpha: 0,
-        clipPath: 'inset(0 0 100% 0)',
+      aboutTimeline.fromTo(about.querySelectorAll('.about-grid > .border-glow-card, .method-strip'), {
+        y: 46,
       }, {
         y: 0,
-        autoAlpha: 1,
-        clipPath: 'inset(0 0 0% 0)',
-        duration: 1.25,
-        stagger: .16,
+        duration: .82,
+        stagger: .1,
         ease: 'power4.out',
-      }, .55)
+      }, .38)
 
       const experience = root.querySelector('#experience')
       const experienceTimeline = revealHeading(experience)
       experienceTimeline.fromTo(experience.querySelectorAll('.experience-summary, .timeline-item'), {
-        y: 76,
-        autoAlpha: 0,
-        clipPath: 'inset(0 0 100% 0)',
+        y: 44,
       }, {
         y: 0,
-        autoAlpha: 1,
-        clipPath: 'inset(0 0 0% 0)',
-        duration: 1.2,
-        stagger: .15,
+        duration: .78,
+        stagger: .1,
         ease: 'power4.out',
-      }, .5)
+      }, .36)
 
       const work = root.querySelector('#work')
       revealHeading(work)
@@ -308,16 +394,15 @@ function App() {
         projectTimeline
           .fromTo(imageWrap, { clipPath: 'inset(0 0 100% 0)' }, {
             clipPath: 'inset(0 0 0% 0)',
-            duration: 1.45,
+            duration: .92,
             ease: 'power4.inOut',
           })
-          .fromTo(infoItems, { y: 44, autoAlpha: 0 }, {
+          .fromTo(infoItems, { y: 24 }, {
             y: 0,
-            autoAlpha: 1,
-            duration: 1,
-            stagger: .09,
+            duration: .62,
+            stagger: .05,
             ease: 'power3.out',
-          }, .72)
+          }, .42)
 
         if (window.innerWidth > 900) {
           gsap.fromTo(image, { yPercent: -5, scale: 1.12 }, {
@@ -339,35 +424,28 @@ function App() {
       const abilities = root.querySelector('#ability')
       const abilityTimeline = revealHeading(abilities)
       abilityTimeline.fromTo(abilities.querySelectorAll('.ability-card'), {
-        y: 96,
-        autoAlpha: 0,
-        clipPath: 'inset(0 0 100% 0)',
+        y: 48,
       }, {
         y: 0,
-        autoAlpha: 1,
-        clipPath: 'inset(0 0 0% 0)',
-        duration: 1.2,
-        stagger: .14,
+        duration: .8,
+        stagger: .09,
         ease: 'power4.out',
-      }, .5)
-      abilityTimeline.fromTo('.toolbelt', { scaleX: .72, autoAlpha: 0 }, {
+      }, .34)
+      abilityTimeline.fromTo('.toolbelt', { scaleX: .82 }, {
         scaleX: 1,
-        autoAlpha: 1,
-        duration: 1.15,
+        duration: .72,
         transformOrigin: 'center',
-      }, 1)
+      }, .7)
 
       const contact = root.querySelector('#contact')
       const contactTimeline = revealHeading(contact)
       contactTimeline
-        .fromTo('.email-link', { y: 54, autoAlpha: 0, clipPath: 'inset(100% 0 0 0)' }, {
+        .fromTo('.contact-actions', { y: 34 }, {
           y: 0,
-          autoAlpha: 1,
-          clipPath: 'inset(0% 0 0 0)',
-          duration: 1.25,
+          duration: .72,
           ease: 'power4.out',
-        }, .58)
-        .fromTo('.footer-meta', { y: 26, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .9 }, .92)
+        }, .4)
+        .fromTo('.footer-meta', { y: 18 }, { y: 0, duration: .58 }, .64)
 
       window.addEventListener('load', refreshScrollTriggers, { once: true })
       refreshTimer = window.setTimeout(refreshScrollTriggers, 700)
@@ -377,6 +455,7 @@ function App() {
       document.body.classList.remove('opening-lock')
       window.removeEventListener('load', refreshScrollTriggers)
       window.clearTimeout(refreshTimer)
+      window.clearTimeout(openingFailsafe)
       context.revert()
     }
   }, [])
@@ -402,10 +481,30 @@ function App() {
     return () => observer.disconnect()
   }, [])
 
+  useEffect(() => {
+    if (!menuOpen) return undefined
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setMenuOpen(false)
+    }
+    const closeOutside = (event) => {
+      if (!event.target.closest('.nav, .floating-nav-inner')) setMenuOpen(false)
+    }
+    document.addEventListener('keydown', closeOnEscape)
+    document.addEventListener('pointerdown', closeOutside)
+    return () => {
+      document.removeEventListener('keydown', closeOnEscape)
+      document.removeEventListener('pointerdown', closeOutside)
+    }
+  }, [menuOpen])
+
   const copyEmail = async () => {
-    await navigator.clipboard.writeText('luox6372@gmail.com')
-    setCopied(true)
-    window.setTimeout(() => setCopied(false), 1800)
+    try {
+      await navigator.clipboard.writeText('luox6372@gmail.com')
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 1800)
+    } catch {
+      window.location.href = 'mailto:luox6372@gmail.com'
+    }
   }
 
   return (
@@ -438,21 +537,29 @@ function App() {
             和我聊聊
             <ArrowUpRight size={15} />
           </a>
-          <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label="打开导航">
+          <button
+            className="menu-button"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={menuOpen ? '关闭导航' : '打开导航'}
+            aria-expanded={menuOpen}
+          >
             {menuOpen ? <X /> : <Menu />}
           </button>
         </div>
       </header>
 
       <section className="hero" id="home" ref={heroRef}>
-        <div className="hero-stage">
+        <div
+          className="hero-stage"
+          style={{ '--hero-poster': `url("${assetPath('hero-poster.jpg')}")` }}
+        >
           <video
             className="hero-video"
             autoPlay
             muted
             loop
             playsInline
-            preload="auto"
+            preload="metadata"
             disablePictureInPicture
             aria-hidden="true"
             poster={assetPath('hero-poster.jpg')}
@@ -478,7 +585,12 @@ function App() {
               和我聊聊
               <ArrowUpRight size={15} />
             </a>
-            <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label="打开导航">
+            <button
+              className="menu-button"
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-label={menuOpen ? '关闭导航' : '打开导航'}
+              aria-expanded={menuOpen}
+            >
               {menuOpen ? <X /> : <Menu />}
             </button>
           </header>
@@ -488,25 +600,25 @@ function App() {
               <h1>AI TRAINER</h1>
 
               <p className="hero-microcopy">
-                罗鑫 / AI 训练师<br />
-                视频数据质检 · 文本能力评测 · BAD CASE
+                <b>罗鑫 / AI 训练师</b>
+                <span>本科在读 · 数据质检 / 模型评测 · 可到岗</span>
               </p>
 
-              <div className="hero-metric">
-                <span>/// TENCENT HUNYUAN</span>
-                <strong>02</strong>
-                <p>真实项目质检经验</p>
+              <div className="hero-proof">
+                <span>/// PROJECT EXPERIENCE</span>
+                <strong>腾讯混元项目</strong>
+                <p>视频训练数据质检 · 文本能力评测</p>
               </div>
 
-              <a className="hero-project-cta" href="#work">
-                <span>查看精选项目</span>
-                <ArrowUpRight size={18} />
-              </a>
-
-              <div className="hero-manifesto">
-                <b>LX.</b>
-                <h2><span>训练</span>不只是标注，<br />更是判断。</h2>
-                <p>TRAINING IS NOT JUST LABELING.</p>
+              <div className="hero-actions">
+                <a className="hero-project-cta" href="#work">
+                  <span>查看项目案例</span>
+                  <ArrowUpRight size={18} />
+                </a>
+                <a className="hero-contact-cta" href="#contact">
+                  联系我
+                  <ArrowDownRight size={17} />
+                </a>
               </div>
             </div>
 
@@ -526,7 +638,6 @@ function App() {
 
       <section className="about section shell" id="about">
         <div className="section-index">/ 01</div>
-        <div className="section-ghost-title" aria-hidden="true">ABOUT</div>
         <div className="about-heading">
           <p className="kicker">ABOUT ME</p>
           <h2>让质量问题<br />可定位、可追踪、可复盘。</h2>
@@ -579,8 +690,8 @@ function App() {
             <div className="profile-list">
               <div><span>姓名</span><b>罗鑫 / LUO XIN</b></div>
               <div><span>方向</span><b>数据质检 / 模型评测</b></div>
-              <div><span>教育</span><b>攀枝花学院 · 本科在读</b></div>
-              <div><span>经历</span><b>腾讯 · AI 训练师实习生</b></div>
+              <div><span>教育</span><b>攀枝花学院 · 2027 届本科</b></div>
+              <div><span>经历</span><b>腾讯混元项目 · AI 训练师实习生</b></div>
               <div><span>状态</span><b className="available"><i />可到岗</b></div>
             </div>
             <div className="mini-contact">
@@ -588,31 +699,19 @@ function App() {
               <a href="mailto:luox6372@gmail.com">luox6372@gmail.com</a>
               <button onClick={copyEmail} aria-label="复制邮箱">
                 {copied ? <Check size={16} /> : <Copy size={16} />}
+                <span>{copied ? '已复制' : '复制邮箱'}</span>
               </button>
             </div>
           </div>
           </BorderGlow>
         </div>
 
-        <BorderGlow
-          className="metrics-glow"
-          edgeSensitivity={24}
-          glowColor="84 100 62"
-          backgroundColor="#080b0b"
-          borderRadius={0}
-          glowRadius={24}
-          glowIntensity={0.62}
-          coneSpread={32}
-          colors={['#c8ff40', '#12505b', '#dfe7df']}
-          fillOpacity={0.08}
-        >
-        <div className="metrics">
-          <div><strong>02</strong><span>腾讯混元项目</span></div>
-          <div><strong>02</strong><span>视频 / 文本数据形态</span></div>
-          <div><strong>04</strong><span>质量闭环节点</span></div>
-          <div><strong>04</strong><span>能力方向覆盖</span></div>
+        <div className="method-strip">
+          <div><span>VIDEO QA</span><b>视频训练数据质检</b></div>
+          <div><span>LLM EVALUATION</span><b>文本能力评测</b></div>
+          <div><span>BAD CASE</span><b>错误归因与规则维护</b></div>
+          <div><span>QUALITY LOOP</span><b>返修、复检与结果关闭</b></div>
         </div>
-        </BorderGlow>
       </section>
 
       <section className="experience section shell" id="experience">
@@ -628,7 +727,7 @@ function App() {
 
         <div className="experience-layout">
           <aside className="experience-summary">
-            <p>TENCENT / 腾讯</p>
+            <p>TENCENT HUNYUAN PROJECT</p>
             <h3>AI 训练师实习生</h3>
             <time>2025.09 — 2026.06</time>
             <div className="experience-tags">
@@ -674,8 +773,9 @@ function App() {
                 <div className="project-visual">
                   <div className="project-image">
                     <img
+                      className="project-atmosphere"
                       src={project.image}
-                      alt={`${project.title}项目视觉`}
+                      alt=""
                       width="1672"
                       height="941"
                       loading="lazy"
@@ -684,6 +784,7 @@ function App() {
                     />
                     <div className="project-index">{project.index} / {String(projects.length).padStart(2, '0')}</div>
                     <div className="project-type">{project.kind}</div>
+                    <ProjectEvidence type={project.visualType} />
                   </div>
                   <div className="project-visual-caption">
                     <span>CASE STUDY</span>
@@ -696,9 +797,12 @@ function App() {
                     <h3>{project.title}</h3>
                     <span className="project-role">{project.role}</span>
                   </div>
-                  <p className="project-desc">{project.description}</p>
+                  <div className="project-challenge">
+                    <span>CHALLENGE</span>
+                    <p className="project-desc">{project.description}</p>
+                  </div>
                   <div className="project-process">
-                    <p>PROJECT FLOW</p>
+                    <p>ACTION / WORKFLOW</p>
                     <ol>
                       {project.process.map((step, stepIndex) => (
                         <li key={step.title}>
@@ -709,7 +813,7 @@ function App() {
                     </ol>
                   </div>
                   <div className="project-result">
-                    <span>OUTPUT</span>
+                    <span>OUTCOME</span>
                     <p>{project.result}</p>
                   </div>
                   <div className="project-footer">
@@ -718,9 +822,7 @@ function App() {
                         <li key={stat.label}><strong>{stat.value}</strong><span>{stat.label}</span></li>
                       ))}
                     </ul>
-                    <button className="project-arrow" aria-label={`查看${project.title}`}>
-                      <ArrowUpRight />
-                    </button>
+                    <span className="project-disclaimer">脱敏流程重构</span>
                   </div>
                 </div>
               </article>
@@ -731,7 +833,6 @@ function App() {
 
       <section className="abilities section shell" id="ability">
         <div className="section-index">/ 04</div>
-        <div className="section-ghost-title" aria-hidden="true">ABILITIES</div>
         <div className="ability-head">
           <div>
             <p className="kicker">CORE ABILITIES</p>
@@ -757,12 +858,11 @@ function App() {
         </div>
 
         <div className="toolbelt">
-          <span>TOOLS /</span>
+          <span>基础实践 /</span>
+          <div>Python 数据处理</div><i />
           <div>Vibe Coding</div><i />
-          <div>Agent</div><i />
-          <div>AIGC Workflow</div><i />
-          <div>LoRA</div><i />
-          <div>Data Visualization</div><i />
+          <div>Agent 实践</div><i />
+          <div>数据可视化</div><i />
           <div>QA Tools</div>
         </div>
       </section>
@@ -776,13 +876,19 @@ function App() {
             <span>OPEN TO OPPORTUNITIES</span>
           </div>
           <div className="contact-title">
-            <p>如果你正在寻找一位</p>
+            <p>2027 届本科 · 数据质检 / 模型评测 · 可到岗</p>
             <h2>认真训练 AI 的人，<br />我们聊聊。</h2>
           </div>
-          <a className="email-link" href="mailto:luox6372@gmail.com">
-            <span>luox6372@gmail.com</span>
-            <ArrowUpRight />
-          </a>
+          <div className="contact-actions">
+            <a className="email-link" href="mailto:luox6372@gmail.com">
+              <span>luox6372@gmail.com</span>
+              <ArrowUpRight />
+            </a>
+            <button className="copy-email-footer" onClick={copyEmail}>
+              {copied ? <Check size={18} /> : <Copy size={18} />}
+              {copied ? '邮箱已复制' : '复制邮箱'}
+            </button>
+          </div>
           <div className="footer-meta">
             <span>© 2026 LUO XIN</span>
             <span>AI TRAINER · DATA QA / MODEL EVALUATION</span>
